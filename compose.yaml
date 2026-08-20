@@ -1,0 +1,24 @@
+services:
+  bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vaillant-gridx-bridge:0.1.21
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    read_only: true
+    user: "${VGB_UID:-1000}:${VGB_GID:-1000}"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      HEMS_API_TOKEN: "${HEMS_API_TOKEN:-}"
+    volumes:
+      - ./runtime/config.toml:/config/config.toml:ro
+      - ./runtime/state:/state
+      - ./runtime/input:/input:ro
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    command: ["run", "--config", "/config/config.toml"]

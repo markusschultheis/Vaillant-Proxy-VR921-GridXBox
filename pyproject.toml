@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vaillant-gridx-bridge"
+version = "0.1.21"
+description = "Telemetry-only Vaillant VR921-compatible EEBUS/SHIP/SPINE bridge for gridX gridBox interoperability"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "aiohttp>=3.10,<4",
+  "cryptography>=43,<47",
+  "websockets>=13,<17",
+  "zeroconf>=0.136,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "ruff>=0.6,<1"]
+
+[project.scripts]
+vaillant-gridx-bridge = "vaillant_gridx_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

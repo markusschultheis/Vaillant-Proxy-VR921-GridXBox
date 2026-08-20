@@ -1,0 +1,55 @@
+# Persistent identity + sanitized event journal. Never copy the real VR921 certificate/SKI here.
+state_dir = "./state"
+
+[identity]
+# After first successful discovery/commissioning, freeze these values.
+# Set require_existing=true to prevent accidental creation of a new GridX asset.
+require_existing = false
+expected_ski = ""
+expected_ship_id = ""
+
+[network]
+# Use "auto" on a normal single-LAN host or set the exact IPv4 of this bridge.
+address = "auto"
+port = 12480
+# REQUIRED: discover the gridBox first and paste ONLY the gridBox's advertised SKI.
+gridbox_ski = "REPLACE_WITH_DISCOVERED_GRIDBOX_SKI"
+
+[discovery]
+# Match the observed Vaillant VR921 DNS-SD scanner fingerprint.
+# device_id is scanner-facing only; the cryptographic SHIP identity remains unchanged.
+register = false
+service_prefix = "vr921"
+device_id = "REPLACE_WITH_STABLE_SYNTHETIC_DEVICE_ID"
+device_type = "Gateway"
+path = "/ship/"
+txtvers = "1"
+cat = "4"
+
+[device]
+# Compatibility labels only. The bridge still owns a unique certificate/SKI.
+manufacturer = "Vaillant"
+model = "VR921"
+appliance_model = "aroTHERM plus"
+# ElectricalConnection metadata; adjust if field discovery proves another phase model.
+phase = "a"
+
+[pairing]
+# Pairing diagnostic: advertise/listen only; let gridBox initiate the SHIP session.
+connect_mode = "inbound_only"
+retry_s = 15
+
+[source]
+# First commissioning test: use a recognizable fixed value, e.g. 1234 W.
+kind = "static"
+static_power_w = 1234
+poll_interval_s = 2.0
+
+# Live option using HEMS' independent bearer-token client contract:
+# kind = "hems-client"
+# hems_url = "https://127.0.0.1:8765"
+# hems_token_env = "HEMS_API_TOKEN"
+
+# Fully independent live option: any producer atomically writes this small normalized JSON:
+# kind = "json-file"
+# json_file = "/run/vaillant-gridx-bridge/heatpump.json"
